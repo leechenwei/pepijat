@@ -1,0 +1,8 @@
+{
+  "name": "pepijat",
+  "description": "Find a fixed bug in all your projects, and stop AI from writing it again.",
+  "owner": { "name": "leechenwei", "url": "https://github.com/leechenwei" },
+  "plugins": [
+    { "name": "pepijat", "source": "./", "description": "Fix a bug once. Find its copies everywhere else." }
+  ]
+}

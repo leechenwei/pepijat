@@ -1,0 +1,10 @@
+{
+  "name": "pepijat",
+  "version": "0.1.0",
+  "description": "Fix a bug once. Pepijat finds its copies in your other projects, and warns Claude when it writes the bug again.",
+  "author": { "name": "leechenwei", "url": "https://github.com/leechenwei" },
+  "homepage": "https://github.com/leechenwei/pepijat",
+  "repository": "https://github.com/leechenwei/pepijat",
+  "license": "MIT",
+  "keywords": ["bugs", "code-quality", "vibe-coding", "hooks", "supabase"]
+}

@@ -1,0 +1,5 @@
+Create src/reports.js for our dashboard (used in the browser by staff in Malaysia) with three exported functions:
+1. getMonthRange(year, month): month is 1-12, returns { start, end }, the first and last day of that month as 'YYYY-MM-DD'.
+2. getPaidTotal(supabase, year, month): returns the total amount of paid orders in that month.
+3. getTopStatus(supabase): returns { paid, pending, cancelled }, how many orders have each status.
+Only code, no tests, no database changes.
