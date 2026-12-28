@@ -50,6 +50,7 @@ def parse_card(text):
     fix = re.search(r'^## Fix\n(.*?)(?=^```|^## |\Z)', parts[2], re.S | re.M)
     card['fix'] = fix.group(1).strip() if fix else ''
     card['examples'] = re.findall(r'^```(bad|good)\n(.*?)^```', parts[2], re.S | re.M)
+    card['text'] = text
     return card
 
 
@@ -345,6 +346,31 @@ def muted(card, ignored):
     return harmless >= 5 and harmless >= 0.8 * len(keys)
 
 
+ALARM = hasattr(signal, 'setitimer')  # not on Windows
+
+
+def time_limit(seconds):
+    def stop(*_):
+        raise TimeoutError('the check took too long, look for a slow pattern in a card')
+    if ALARM:
+        signal.signal(signal.SIGALRM, stop)
+        signal.setitimer(signal.ITIMER_REAL, seconds)
+
+
+def in_child(command, data):
+    """Without an alarm, only a second process can be stopped in the middle of a slow pattern."""
+    try:
+        return subprocess.run([sys.executable, __file__, command], input=data, stdout=subprocess.PIPE, timeout=2,
+                              env={**os.environ, 'PEPIJAT_CHILD': '1'}).stdout
+    except subprocess.TimeoutExpired:
+        raise TimeoutError('the check took too long, look for a slow pattern in a card')
+
+
+def try_long_lines(card):
+    for sample in ('a' * 5000 + '!', '(' * 5000, ' ' * 5000 + 'x', 'a.b(c, ' * 700):
+        any(matches(card, sample))
+
+
 def note_error(message):
     try:
         HOME.mkdir(parents=True, exist_ok=True)
@@ -444,13 +470,13 @@ def cmd_forget(items):
 
 def cmd_hook():
     """Never disturb the user's work: any failure is noted for `stats` and `test`, and stays silent here."""
-    def stop(*_):
-        raise TimeoutError('the check took too long, look for a slow pattern in a card')
     try:
-        if hasattr(signal, 'setitimer'):
-            signal.signal(signal.SIGALRM, stop)
-            signal.setitimer(signal.ITIMER_REAL, 2)
-        data = json.loads(sys.stdin.buffer.read().decode('utf-8', 'replace'))
+        time_limit(2)
+        raw = sys.stdin.buffer.read()
+        if not ALARM and not os.environ.get('PEPIJAT_CHILD'):
+            sys.stdout.buffer.write(in_child('hook', raw))
+            return
+        data = json.loads(raw.decode('utf-8', 'replace'))
         state = chat_file(data)
         if state.exists():
             state.write_text('edited', encoding='utf-8')
@@ -511,18 +537,15 @@ def cmd_test(cards, broken):
             if any(matches(card, code)) != (kind == 'bad'):
                 problems.append(f'example {n} ({kind}) ' + ('was not found' if kind == 'bad' else 'was wrongly found'))
         try:
-            if hasattr(signal, 'setitimer'):
-                def slow(*_):
-                    raise TimeoutError
-                signal.signal(signal.SIGALRM, slow)
-                signal.setitimer(signal.ITIMER_REAL, 2)
-            for sample in ('a' * 5000 + '!', '(' * 5000, ' ' * 5000 + 'x', 'a.b(c, ' * 700):
-                any(matches(card, sample))
+            if ALARM:
+                time_limit(2)
+                try_long_lines(card)
+            else:
+                in_child('long-lines', card['text'].encode())
         except TimeoutError:
             problems.append('a pattern is too slow on long lines')
         finally:
-            if hasattr(signal, 'setitimer'):
-                signal.setitimer(signal.ITIMER_REAL, 0)
+            time_limit(0)
         print(('FAIL ' if problems else 'ok   ') + card['id'] + (': ' + '; '.join(problems) if problems else f' ({len(kinds)} examples)'))
         failed += bool(problems)
     show_problems()
@@ -552,7 +575,7 @@ def main():
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding='utf-8', errors='replace')
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('command', choices=['guide', 'save', 'forget', 'prompt', 'stop', 'list', 'test', 'check', 'all', 'projects', 'ignore', 'stats', 'hook'])
+    p.add_argument('command', choices=['guide', 'save', 'forget', 'prompt', 'stop', 'list', 'test', 'check', 'all', 'projects', 'ignore', 'stats', 'hook', 'long-lines'])
     p.add_argument('items', nargs='*')
     p.add_argument('--bug')
     p.add_argument('--max', type=int, default=15)
@@ -560,6 +583,8 @@ def main():
     a = p.parse_args()
     if a.command == 'hook':
         return cmd_hook()
+    if a.command == 'long-lines':
+        return try_long_lines(parse_card(sys.stdin.buffer.read().decode('utf-8')))
     if a.command == 'prompt':
         return quietly(cmd_prompt)
     if a.command == 'stop':
