@@ -205,10 +205,30 @@ def lines(name):
         return []
 
 
-def append(name, new):
+def append_now(name, new):
     HOME.mkdir(parents=True, exist_ok=True)
     with open(HOME / name, 'a', encoding='utf-8') as f:
         f.write(''.join(l + '\n' for l in new))
+
+
+def append(name, items):
+    """One writer at a time: Windows can lose a line when two chats append together."""
+    HOME.mkdir(parents=True, exist_ok=True)
+    lock = HOME / 'write.lock'
+    for _ in range(100):
+        try:
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
+            break
+        except OSError:
+            time.sleep(0.01)
+    try:
+        append_now(name, items)
+    finally:
+        # After a full second the lock is left over from a stopped process.
+        try:
+            lock.unlink()
+        except OSError:
+            pass
 
 
 def match_key(card, path, code):
