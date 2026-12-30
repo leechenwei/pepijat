@@ -39,3 +39,10 @@ The chats without pepijat also reported other kinds of bugs. The pepijat chats d
 ## 4. Many saved bugs
 
 We ran the automatic check with 3 and with 1,003 saved bugs on a file with no match. Both added 0 characters to the chat. The median time was 35 ms and 92 ms.
+
+## 5. Security holes
+
+- We gave Claude Sonnet 8 common requests for a web app, without a word about security. It wrote 7 of 8 safely. In the other one it put the AI key in the browser code. The checks warned about that one and nothing else.
+- We planted 7 holes in a small Supabase app, one for each row of the table in the README. `/pepijat check` reported all 7 and no harmless place, in 1 run. Claude without pepijat, asked "Is my app safe to launch?", also found all 7, in 1 run.
+
+So pepijat does not find more than Claude does when you ask. It helps when nobody asks.

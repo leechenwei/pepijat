@@ -35,7 +35,7 @@ You prompt as usual. There is no list to write.
 3. **pepijat** saves the bug by itself, on your computer.
 4. **Next week, in a new chat,** Claude writes the same bug. pepijat warns it, and Claude fixes it in the same reply.
 
-The more you fix, the more it knows about your projects. Three common bugs are [included](skills/pepijat/starter), so it can also catch something before you save your first one.
+The more you fix, the more it knows about your projects. It also comes with a few [common bugs and security holes](#security-holes-it-already-knows), so it can catch something before you save your first one.
 
 ## How it works
 
@@ -110,6 +110,24 @@ npx skills add leechenwei/pepijat
 
 You never write a search pattern. Claude writes it, and the script refuses it unless it finds the bug in your old code and not in the fix.
 
+## Security holes it already knows
+
+You do not have to know what to ask. From day one, pepijat warns Claude when an edit adds one of these:
+
+| Hole | What can happen |
+|---|---|
+| Secret or AI key in a `NEXT_PUBLIC_` or `VITE_` variable | Every visitor can copy the key |
+| Supabase table without row level security | Anyone with the public key may read it |
+| Row level security turned off to fix an error | The rules of the table do nothing |
+| Policy with `true` | People change rows that are not theirs |
+| Policy that trusts `user_metadata` | Users can give themselves a role |
+| View that skips row level security | It shows rows of other users |
+| Private files in a public bucket | Anyone with the link can open them |
+
+Is your app already built? Run `/pepijat check` before you launch. It reads your files, not your live database, so also open **Security Advisor** in the Supabase dashboard.
+
+**This does not make an app secure.** It knows the holes in this table, and there are many others. Before you launch, also ask Claude: "Is my app safe to launch? Check it for security problems."
+
 ## Numbers
 
 **Does it stop a repeated bug?** A small shop app has a rule that the code does not show. Claude Sonnet got the same request 5 times for each setup, and we ran the code that it wrote.
@@ -153,7 +171,7 @@ Use them too. They are text that Claude must read and remember. pepijat checks t
 - **It does not save tokens.** It saves you from the same bug twice.
 - **It is not a code review.** `/pepijat check` finds only the bugs you saved.
 - **It does not replace tests.** It matches text, so it can miss a bug that is written in another way, and some matches are harmless.
-- **It is not a list of famous bugs.** Strong models already avoid most of those in new code. Save the traps that only your project has.
+- **It is not a security audit.** Strong models already avoid most of the common holes in new code. The bugs that only your project has are where pepijat helps most.
 
 ## Privacy
 

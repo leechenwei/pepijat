@@ -3,7 +3,7 @@ id: public-secret-env
 title: A secret in a NEXT_PUBLIC_ or VITE_ variable is sent to every browser
 scope: everywhere
 files: ts tsx js jsx mjs
-start: \b(?:process\.env\.|process\.env\[['"]|import\.meta\.env\.)(?:NEXT_PUBLIC|VITE|REACT_APP|EXPO_PUBLIC)_\w*(?:SECRET|SERVICE_ROLE|SERVICE_KEY|PRIVATE_KEY|DB_PASSWORD|OPENAI_API_KEY|ANTHROPIC_API_KEY)\w*
+start: \b(?:process\.env\.|process\.env\[['"]|import\.meta\.env\.)(?:NEXT_PUBLIC|VITE|REACT_APP|EXPO_PUBLIC)_\w*(?:SECRET|SERVICE_ROLE|SERVICE_KEY|PRIVATE_KEY|DB_PASSWORD|(?:OPENAI|ANTHROPIC|CLAUDE|GEMINI|DEEPSEEK|GROQ|MISTRAL|OPENROUTER|REPLICATE|ELEVENLABS|RESEND|SENDGRID|TWILIO)_(?:API_|AUTH_)?(?:KEY|TOKEN))\w*
 ---
 
 ## Why it happens
@@ -39,4 +39,8 @@ const s = process.env.SUPABASE_SERVICE_ROLE_KEY
 
 ```good
 const k = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+```
+
+```bad
+const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY })
 ```
