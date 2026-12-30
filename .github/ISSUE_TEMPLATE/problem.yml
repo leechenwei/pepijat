@@ -1,0 +1,22 @@
+name: Something is wrong, or an idea
+description: An error, a wrong warning, a missed bug, or feedback.
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Remove company names, customer data and keys.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, or what do you want?
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: Error or warning text, if there was one
+      render: text
+  - type: input
+    id: setup
+    attributes:
+      label: Your setup
+      placeholder: macOS, Python 3.12, Claude Code 2.x

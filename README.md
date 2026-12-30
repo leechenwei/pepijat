@@ -70,6 +70,18 @@ npx skills add leechenwei/pepijat
 
 </details>
 
+## What it knows on day one
+
+Three common bugs come with it, and they are checked in every project from the first edit:
+
+| Bug | What goes wrong |
+|---|---|
+| [Supabase 1,000-row limit](skills/pepijat/starter/supabase-1000-rows.md) | A total is too low, with no error |
+| [Local date to ISO text](skills/pepijat/starter/local-date-to-iso.md) | A date moves by one day |
+| [Secret in a public variable](skills/pepijat/starter/public-secret-env.md) | A secret key is sent to every browser |
+
+After that, the list grows with your own bugs. Each time you report a bug and Claude fixes it, pepijat can save it. Your saved bugs stay on your computer.
+
 ## Use
 
 | Say | What happens |
@@ -130,6 +142,16 @@ Use them too. They are text that Claude must read and remember. pepijat checks t
 ## Privacy
 
 Everything stays in `~/.pepijat/` on your computer. The script makes no network calls and never changes your code. It is [one Python file](skills/pepijat/scripts/hunt.py) that you can read. More in [SECURITY.md](SECURITY.md).
+
+## Feedback and pull requests
+
+Both are welcome, small ones too.
+
+- **Something broke, or a warning was wrong?** [Open an issue](https://github.com/leechenwei/pepijat/issues/new/choose).
+- **Do you know a bug that AI keeps writing?** [Share it](https://github.com/leechenwei/pepijat/issues/new?template=share-a-bug.yml). You do not have to write any code.
+- **Want to add it yourself?** Open a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) shows how.
+
+Please remove company names, customer data and keys first. Issues and pull requests are public.
 
 ## License
 

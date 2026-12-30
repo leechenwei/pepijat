@@ -1,0 +1,33 @@
+name: Share a bug that AI keeps writing
+description: No code changes needed. Show the bad line and the good line.
+title: "Bug to add: "
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Remove company names, customer data and keys.
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What goes wrong?
+      placeholder: The total is too low when there are more than 1,000 rows. There is no error.
+    validations:
+      required: true
+  - type: textarea
+    id: bad
+    attributes:
+      label: Bad code
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: good
+    attributes:
+      label: Good code
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Language or library
+      placeholder: TypeScript, Supabase
