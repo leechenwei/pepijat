@@ -26,6 +26,17 @@ You fix a bug. Next week, your AI writes it again in another project.
   </picture>
 </p>
 
+## It learns from your own bugs
+
+You prompt as usual. There is no list to write.
+
+1. **You:** "The total is wrong. Imported orders are counted twice."
+2. **Claude** fixes it.
+3. **pepijat** saves the bug by itself, on your computer.
+4. **Next week, in a new chat,** Claude writes the same bug. pepijat warns it, and Claude fixes it in the same reply.
+
+The more you fix, the more it knows about your projects. Three common bugs are [included](skills/pepijat/starter), so it can also catch something before you save your first one.
+
 ## How it works
 
 <p align="center">
@@ -69,18 +80,6 @@ npx skills add leechenwei/pepijat
 ```
 
 </details>
-
-## What it knows on day one
-
-Three common bugs come with it, and they are checked in every project from the first edit:
-
-| Bug | What goes wrong |
-|---|---|
-| [Supabase 1,000-row limit](skills/pepijat/starter/supabase-1000-rows.md) | A total is too low, with no error |
-| [Local date to ISO text](skills/pepijat/starter/local-date-to-iso.md) | A date moves by one day |
-| [Secret in a public variable](skills/pepijat/starter/public-secret-env.md) | A secret key is sent to every browser |
-
-After that, the list grows with your own bugs. Each time you report a bug and Claude fixes it, pepijat can save it. Your saved bugs stay on your computer.
 
 ## Use
 
