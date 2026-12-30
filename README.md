@@ -55,22 +55,27 @@ The more you fix, the more it knows about your projects. Three common bugs are [
 
 ## Install
 
-In Claude Code:
+In Claude Code, send these two lines, one at a time:
 
 ```
-/plugin install leechenwei/pepijat
+/plugin marketplace add leechenwei/pepijat
 ```
 
-That is all. The first time it saves a bug, Claude Code asks for permission to run the script. You need Python 3.9 or later. No account, no API key.
+```
+/plugin install pepijat@pepijat
+```
+
+If it asks where to install, choose **Install for you (user scope)**. That is all.
+
+The first time it saves a bug, Claude Code asks for permission. Choose yes. If you say no, nothing is saved. You need Python 3.9 or later. No account, no API key.
 
 <details>
 <summary>Other ways to install</summary>
 
-Older Claude Code versions:
+One line in your terminal, outside the chat (Claude Code 2.1.292 or later):
 
 ```
-/plugin marketplace add leechenwei/pepijat
-/plugin install pepijat@pepijat
+claude plugin install pepijat --marketplace leechenwei/pepijat
 ```
 
 Codex, Cursor and other agents get the skill without the automatic check:
