@@ -17,3 +17,5 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python skills/pepijat/scripts/hunt.py test
       - run: python tests/test_hunt.py
+      - run: bash tests/hook_smoke.sh
+        shell: bash

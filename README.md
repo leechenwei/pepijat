@@ -67,7 +67,19 @@ In Claude Code, send these two lines, one at a time:
 
 If it asks where to install, choose **Install for you (user scope)**. That is all.
 
-The first time it saves a bug, Claude Code asks for permission. Choose yes. If you say no, nothing is saved. You need Python 3.9 or later. No account, no API key.
+The first time it saves a bug, Claude Code asks for permission. Choose yes. If you say no, nothing is saved. No account, no API key.
+
+### Does it work on my computer?
+
+| | Automatic check | You need |
+|---|---|---|
+| **Mac** (MacBook, iMac, Mac mini) | Yes | Python 3.9 or later |
+| **Windows** | Yes | Python 3.9 or later, and [Git for Windows](https://git-scm.com/downloads/win) |
+| **Linux** | Yes | Python 3.9 or later |
+
+To see if you have Python, run `python3 --version` in your terminal (on Windows, `python --version`).
+
+We tested full Claude Code chats on a Mac. On Windows and Linux, GitHub runs the script and the automatic check on every change. If something fails on your computer, please [tell us](https://github.com/leechenwei/pepijat/issues/new/choose).
 
 <details>
 <summary>Other ways to install</summary>
